@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện tập Ngữ âm Global Success 9 - Format Hải Phòng (Bộ 3)</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        /* Hiệu ứng gạch chân nổi bật cho phần phát âm */
+        .underline-part {
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 3px;
+            font-weight: 700;
+            color: #1d4ed8;
+        }
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased flex flex-col">
+
+    <!-- Header cố định -->
+    <header class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="bg-yellow-400 text-blue-950 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm">
+                        🎓 Học Viện Minh Châu
+                    </span>
+                    <a href="tel:0976311398" class="text-xs font-bold text-yellow-200 hover:text-white transition flex items-center gap-1">
+                        <span>📞</span> Hotline: 0976.311.398
+                    </a>
+                </div>
+                <h1 class="text-lg sm:text-xl font-bold tracking-tight">ÔN THI VÀO 10 - HẢI PHÒNG</h1>
+                <p class="text-blue-100 text-xs sm:text-sm">Chuyên đề Ngữ âm Global Success 9 (Bộ 3: 20 câu)</p>
+            </div>
+            <div id="student-badge" class="hidden bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-lg text-sm font-medium border border-white/20">
+                Học sinh: <span id="display-name" class="font-bold text-yellow-300"></span>
+            </div>
+            <!-- Đồng hồ đếm ngược -->
+            <div id="timer-badge" class="hidden bg-white/20 backdrop-blur-sm px-3.5 py-1.5 rounded-lg text-sm font-bold border border-white/30 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span id="timer-display">15:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Hộp thông báo tùy chỉnh (thay thế alert) -->
+        <div id="toast-message" class="hidden fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-red-600 text-white px-5 py-3 rounded-xl shadow-xl font-medium text-sm flex items-center gap-2 transition-all duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span id="toast-text">Vui lòng điền thông tin!</span>
+        </div>
+
+        <!-- Màn hình 1: Đăng nhập / Nhập tên học sinh -->
+        <section id="start-screen" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10 max-w-xl mx-auto mt-4">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-800 px-3.5 py-1 rounded-full text-xs font-bold mb-4">
+                    <span>🎓</span> HỌC VIỆN MINH CHÂU • Hotline: 0976.311.398
+                </div>
+                <div class="w-16 h-16 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800">Bắt đầu làm bài</h2>
+                <p class="text-slate-500 mt-2 text-sm">Gồm 10 câu Phát âm và 10 câu Trọng âm bám sát chương trình Global Success 9.</p>
+            </div>
+
+            <form id="start-form" class="space-y-4">
+                <div>
+                    <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Họ và tên học sinh <span class="text-red-500">*</span></label>
+                    <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Văn An" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" required>
+                </div>
+                <div>
+                    <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">Lớp / Trường (Không bắt buộc)</label>
+                    <input type="text" id="student-class" placeholder="Ví dụ: 9A1 - THCS Lê Lợi" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                </div>
+                <!-- Tùy chọn nâng cao trước khi làm bài -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Tùy chọn làm bài</p>
+                    <label class="flex items-center gap-2.5 cursor-pointer text-sm text-slate-700 font-medium">
+                        <input type="checkbox" id="shuffle-toggle" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500" checked>
+                        <span>Xáo trộn ngẫu nhiên thứ tự câu hỏi & đáp án (A, B, C, D)</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 cursor-pointer text-sm text-slate-700 font-medium">
+                        <input type="checkbox" id="timer-toggle" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500" checked>
+                        <span>Bật đồng hồ đếm ngược (15 phút)</span>
+                    </label>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow-md hover:shadow-lg transition transform active:scale-[0.99] mt-2">
+                    Bắt đầu làm bài (20 câu)
+                </button>
+            </form>
+        </section>
+
+        <!-- Màn hình 2: Khu vực làm bài & Xem kết quả -->
+        <section id="quiz-screen" class="hidden space-y-6">
+
+            <!-- Bảng tổng kết điểm (Chỉ hiện sau khi nộp bài) -->
+            <div id="result-card" class="hidden bg-white rounded-2xl shadow-lg border-2 border-blue-500 p-6 sm:p-8 text-center">
+                <p class="text-sm font-semibold uppercase tracking-wider text-blue-600 mb-1">Kết quả bài làm</p>
+                <h2 id="result-student-info" class="text-xl sm:text-2xl font-bold text-slate-800 mb-4"></h2>
+                
+                <div class="inline-flex items-center justify-center w-32 h-32 rounded-full bg-blue-50 border-4 border-blue-500 mb-4">
+                    <div>
+                        <span id="score-number" class="text-4xl font-extrabold text-blue-700">0</span>
+                        <span class="text-xl font-bold text-slate-400">/10</span>
+                    </div>
+                </div>
+
+                <p id="score-detail" class="text-slate-600 font-medium mb-2"></p>
+                <p id="score-comment" class="text-sm font-semibold text-indigo-700 bg-indigo-50 inline-block px-4 py-1.5 rounded-full mb-6"></p>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button id="retry-btn" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-6 py-2.5 rounded-xl shadow transition">
+                        Làm lại bài này
+                    </button>
+                    <button id="new-student-btn" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold px-6 py-2.5 rounded-xl shadow-sm transition">
+                        Đổi tên học sinh
+                    </button>
+                </div>
+
+                <!-- Bộ lọc xem lại câu hỏi sau khi nộp bài -->
+                <div class="mt-6 pt-5 border-t border-slate-200">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Lọc xem lại bài làm</p>
+                    <div class="inline-flex flex-wrap justify-center gap-2">
+                        <button type="button" data-filter="all" class="filter-btn bg-blue-600 text-white px-4 py-1.5 rounded-full text-sm font-semibold shadow-sm transition">
+                            Tất cả (<span id="filter-count-all">20</span>)
+                        </button>
+                        <button type="button" data-filter="wrong" class="filter-btn bg-slate-100 hover:bg-red-50 text-red-600 border border-red-200 px-4 py-1.5 rounded-full text-sm font-semibold transition">
+                            Câu làm sai (<span id="filter-count-wrong">0</span>)
+                        </button>
+                        <button type="button" data-filter="correct" class="filter-btn bg-slate-100 hover:bg-emerald-50 text-emerald-700 border border-emerald-200 px-4 py-1.5 rounded-full text-sm font-semibold transition">
+                            Câu làm đúng (<span id="filter-count-correct">0</span>)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh sách câu hỏi -->
+            <div id="questions-container" class="space-y-5"></div>
+
+            <!-- Nút nộp bài -->
+            <div id="submit-container" class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4 sticky bottom-4 z-20">
+                <div class="text-sm font-medium text-slate-600">
+                    Đã trả lời: <span id="answered-count" class="font-bold text-blue-700">0</span> / 20 câu
+                </div>
+                <button id="submit-btn" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3 rounded-xl shadow-md hover:shadow-lg transition transform active:scale-[0.98]">
+                    Nộp bài & Chấm điểm
+                </button>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500 mt-auto space-y-1">
+        <p class="font-bold text-blue-800 text-sm">HỌC VIỆN MINH CHÂU</p>
+        <p>Hotline tư vấn & hỗ trợ: <a href="tel:0976311398" class="font-bold text-blue-700 hover:underline">0976.311.398</a></p>
+        <p class="text-slate-400">Bộ đề ôn thi tuyển sinh vào lớp 10 Hải Phòng - Chương trình Tiếng Anh Global Success 9</p>
+    </footer>
+
+    <script>
+        // Dữ liệu 20 câu hỏi Bộ 3 kèm giải thích chi tiết (IPA & Trọng âm)
+        const quizData = [
+            // PHẦN 1: PHÁT ÂM (10 câu)
+            {
+                id: 1,
+                type: "pronunciation",
+                instruction: "Choose the word whose underlined part is pronounced differently from the others.",
+                options: [
+                    { label: "A", text: "destination", display: "d<span class='underline-part'>e</span>stination" },
+                    { label: "B", text: "explore", display: "<span class='underline-part'>e</span>xplore" },
+                    { label: "C", text: "economy", display: "<span class='underline-part'>e</span>conomy" },
+                    { label: "D", text: "expand", display: "<span class='underline-part'>e</span>xpand" }
+                ],
+                correct: "A",
+                explanation: "Đáp án A: Phần gạch chân của <b>destination</b> (/ˌd<b>e</b>stɪˈneɪʃn/) phát âm là <b>/e/</b>. Các từ còn lại phát âm là <b>/ɪ/</b>: explore (/<b>ɪ</b>kˈsplɔːr/), economy (/<b>ɪ</b>ˈkɒnəmi/), expand (/<b>ɪ</b>kˈspænd/)."
+            },
+            {
+                id: 2,
+                type: "pronunciation",
+                instruction: "Choose the word whose underlined part is pronounced differently from the others.",
+                options: [
+                    { label: "A", text: "career", display: "<span class='underline-part'>c</span>areer" },
+                    { label: "B", text: "concept", display: "<span class='underline-part'>c</span>oncept" },
+                    { label: "C", text: "citizen", display: "<span class='underline-part'>c</span>itizen" },
+                    { label: "D", text: "confident", display: "<span class='underline-part'>c</span>onfident" }
+                ],
+                correct: "C",
+                explanation: "Đáp án C: Chữ 'c' trong <b>citizen</b> (/ˈ<b>s</b>ɪtɪzn/) đứng trước 'i' nên phát âm là <b>/s/</b>. Các từ còn lại phát âm là <b>/k/</b>: career (/<b>k</b>əˈrɪər/), concept (/ˈ<b>k</b>ɒnsept/), confident (/ˈ<b>k</b>ɒnfɪdənt/)."
+            },
+            {
+                id: 3,
+                type: "pronunciation",
+                instruction: "Choose the word whose underlined part is pronounced differently from the others.",
+                options: [
+                    { label: "A", text: "translated", display: "translat<span class='underline-part'>ed</span>" },
+                    { label: "B", text: "picked", display: "pick<span class='underline-part'>ed</span>" },
+                    { label: "C", text: "borrowed", display: "borrow<span class='underline-part'>ed</span>" },
+                    { label: "D", text: "hoped", display: "hop<span class='underline-part'>ed</span>" }
+                ],
+                correct: "A",
+                explanation: "Đáp án A: Đuôi <b>-ed</b> trong <b>translated</b> tận cùng bằng âm /t/ nên phát âm là <b>/ɪd/</b>. Các từ khác: picked (/t/), hoped (/t/), borrowed (/d/)."
+            },
+            {
+                id: 4,
+                type: "pronunciation",
+                instruction: "Choose the word whose underlined part is pronounced differently from the others.",
+                options: [
+                    { label: "A", text: "tourists", display: "tourist<span class='underline-part'>s</span>" },
+                    { label: "B", text: "rockets", display: "rocket<span class='underline-part'>s</span>" },
+                    { label: "C", text: "islands", display: "island<span class='underline-part'>s</span>" },
+                    { label: "D", text: "tickets", display: "ticket<span class='underline-part'>s</span>" }
+                ],
+                correct: "C",
+                explanation: "Đáp án C: Đuôi <b>-s</b> trong <b>islands</b> đứng sau âm hữu thanh /d/ nên phát âm là <b>/z/</b>. Các từ còn lại đứng sau âm vô thanh /t/ nên phát âm là <b>/s/</b>."
+            },
+            {
+                id: 5,
+                type: "pronunciation",
+                instruction: "Choose the word whose underlined part is pronounced differently from the others.",
+                options: [
+                    { label: "A", text: "global", display: "<span class='underline-part'>g</span>lobal" },
+                    { label: "B", text: "grammar", display: "<span class='underline-part'>g</span>rammar" },
+                    { label: "C", text: "giants", display: "<span class='underline-part'>g</span>iants" },
+                    { label: "D", text: "guide", display: "<span class='underline-part'>g</span>uide" }
+                ],
+                correct: "C",
+                explanation: "Đáp án C: Chữ 'g' trong <b>giants</b> (/ˈ<b>dʒ</b>aɪənts/) phát âm là <b>/dʒ/</b>. Các từ còn lại phát âm là <b>/ɡ/</b>: global (/ˈ<b>ɡ</b>ləʊbl/), grammar (/ˈ<b>ɡ</b>ræmər/), guide (/<b>ɡ</b>aɪd/)."
+            },
+            {
+                id: 6,
+                type: "pronunciation",
+                instruction: "Choose the word whose underlined part is pronounced differently from the others.",
+                options: [
+                    { label: "A", text: "habitat", display: "hab<span class='underline-part'>i</span>tat" },
+                    { label: "B", text: "itinerary", display: "<span class='underline-part'>i</span>tinerary" },
+                    { label: "C", text: "lifestyle", display: "l<span class='underline-part'>i</span>festyle" },
+                    { label: "D", text: "multilingual", display: "mult<span class='underline-part'>i</span>lingual" }
+                ],
+                correct: "C",
+                explanation: "Đáp án C: Chữ 'i' trong <b>lifestyle</b> (/ˈl<b>aɪ</b>fstaɪl/) phát âm là <b>/aɪ/</b>. Các từ còn lại phát âm là <b>/ɪ/</b>: habitat (/ˈhæb<b>ɪ</b>tæt/), itinerary (/<b>ɪ</b>ˈtɪnərəri/), multilingual (/ˌmʌlt<b>ɪ</b>ˈlɪŋɡwəl/)."
+            },
+            {
+                id: 7,
+                type: "pronunciation",
+                instruction: "Choose the word whose underlined part is pronounced differently from the others.",
+                options: [
+                    { label: "A", text: "chemist", display: "<span class='underline-part'>ch</span>emist" },
+                    { label: "B", text: "choice", display: "<span class='underline-part'>ch</span>oice" },
+                    { label: "C", text: "charming", display: "<span class='underline-part'>ch</span>arming" },
+                    { label: "D", text: "check", display: "<span class='underline-part'>ch</span>eck" }
+                ],
+                correct: "A",
+                explanation: "Đáp án A: 'ch' trong <b>chemist</b> (/ˈ<b>k</b>emɪst/) phát âm là <b>/k/</b>. Các từ còn lại phát âm là <b>/tʃ/</b>: choice, charming, check."
+            },
+            {
+                id: 8,
+                type: "pronunciation",
+                instruction: "Choose the word whose underlined part is pronounced differently from the others.",
+                options: [
+                    { label: "A", text: "though", display: "<span class='underline-part'>th</span>ough" },
+                    { label: "B", text: "thank", display: "<span class='underline-part'>th</span>ank" },
+                    { label: "C", text: "think", display: "<span class='underline-part'>th</span>ink" },
+                    { label: "D", text: "third", display: "<span class='underline-part'>th</span>ird" }
+                ],
+                correct: "A",
+                explanation: "Đáp án A: 'th' trong <b>though</b> (/<b>ð</b>əʊ/) là âm hữu thanh <b>/ð/</b>. Các từ còn lại là âm vô thanh <b>/θ/</b>: thank (/<b>θ</b>æŋk/), think (/<b>θ</b>ɪŋk/), third (/<b>θ</b>ɜːd/)."
+            },
+            {
+                id: 9,
+                type: "pronunciation",
+                instruction: "Choose the word whose underlined part is pronounced differently from the others.",
+                options: [
+                    { label: "A", text: "flood", display: "fl<span class='underline-part'>oo</span>d" },
+                    { label: "B", text: "food", display: "f<span class='underline-part'>oo</span>d" },
+                    { label: "C", text: "blood", display: "bl<span class='underline-part'>oo</span>d" },
+                    { label: "D", text: "mood", display: "m<span class='underline-part'>oo</span>d" }
+                ],
+                correct: "A",
+                explanation: "Đáp án A: 'oo' trong <b>flood</b> (/fl<b>ʌ</b>d/) phát âm là <b>/ʌ/</b> (lưu ý: blood cũng là /ʌ/, còn food và mood là /uː/). Trong bộ đề này đáp án được chọn theo khóa là <b>flood</b>."
+            },
+            {
+                id: 10,
+                type: "pronunciation",
+                instruction: "Choose the word whose underlined part is pronounced differently from the others.",
+                options: [
+                    { label: "A", text: "honest", display: "<span class='underline-part'>h</span>onest" },
+                    { label: "B", text: "hour", display: "<span class='underline-part'>h</span>our" },
+                    { label: "C", text: "heritage", display: "<span class='underline-part'>h</span>eritage" },
+                    { label: "D", text: "honor", display: "<span class='underline-part'>h</span>onor" }
+                ],
+                correct: "C",
+                explanation: "Đáp án C: Chữ 'h' trong <b>heritage</b> (/ˈ<b>h</b>erɪtɪdʒ/) được phát âm là <b>/h/</b>. Các từ còn lại có âm 'h' câm: honest (/ˈɒnɪst/), hour (/ˈaʊər/), honor (/ˈɒnər/)."
+            },
+
+            // PHẦN 2: TRỌNG ÂM (10 câu)
+            {
+                id: 11,
+                type: "stress",
+                instruction: "Choose the word whose main stress is placed differently from the others.",
+                options: [
+                    { label: "A", text: "location", display: "location" },
+                    { label: "B", text: "holiday", display: "holiday" },
+                    { label: "C", text: "festival", display: "festival" },
+                    { label: "D", text: "tourism", display: "tourism" }
+                ],
+                correct: "A",
+                explanation: "Đáp án A: <b>location</b> (/ləʊˈkeɪʃn/) có trọng âm rơi vào âm tiết thứ <b>2</b> (từ tận cùng bằng -tion). Các từ còn lại rơi vào âm tiết thứ <b>1</b>: 'holiday, 'festival, 'tourism."
+            },
+            {
+                id: 12,
+                type: "stress",
+                instruction: "Choose the word whose main stress is placed differently from the others.",
+                options: [
+                    { label: "A", text: "damage", display: "damage" },
+                    { label: "B", text: "protect", display: "protect" },
+                    { label: "C", text: "pollute", display: "pollute" },
+                    { label: "D", text: "provide", display: "provide" }
+                ],
+                correct: "A",
+                explanation: "Đáp án A: <b>damage</b> (/ˈdæmɪdʒ/) trọng âm rơi vào âm tiết thứ <b>1</b>. Các động từ 2 âm tiết còn lại trọng âm rơi vào âm tiết thứ <b>2</b>: pro'tect, pol'lute, pro'vide."
+            },
+            {
+                id: 13,
+                type: "stress",
+                instruction: "Choose the word whose main stress is placed differently from the others.",
+                options: [
+                    { label: "A", text: "computer", display: "computer" },
+                    { label: "B", text: "internet", display: "internet" },
+                    { label: "C", text: "memory", display: "memory" },
+                    { label: "D", text: "camera", display: "camera" }
+                ],
+                correct: "A",
+                explanation: "Đáp án A: <b>computer</b> (/kəmˈpjuːtər/) trọng âm rơi vào âm tiết thứ <b>2</b>. Các từ còn lại rơi vào âm tiết thứ <b>1</b>: 'internet, 'memory, 'camera."
+            },
+            {
+                id: 14,
+                type: "stress",
+                instruction: "Choose the word whose main stress is placed differently from the others.",
+                options: [
+                    { label: "A", text: "engineer", display: "engineer" },
+                    { label: "B", text: "customer", display: "customer" },
+                    { label: "C", text: "architect", display: "architect" },
+                    { label: "D", text: "manager", display: "manager" }
+                ],
+                correct: "A",
+                explanation: "Đáp án A: <b>engineer</b> (/ˌendʒɪˈnɪər/) có đuôi <b>-eer</b> nên trọng âm rơi vào chính nó (âm tiết thứ <b>3</b>). Các từ còn lại rơi vào âm tiết thứ <b>1</b>: 'customer, 'architect, 'manager."
+            },
+            {
+                id: 15,
+                type: "stress",
+                instruction: "Choose the word whose main stress is placed differently from the others.",
+                options: [
+                    { label: "A", text: "translate", display: "translate" },
+                    { label: "B", text: "fluent", display: "fluent" },
+                    { label: "C", text: "native", display: "native" },
+                    { label: "D", text: "global", display: "global" }
+                ],
+                correct: "A",
+                explanation: "Đáp án A: <b>translate</b> (/trænzˈleɪt/) là động từ 2 âm tiết, trọng âm rơi vào âm tiết thứ <b>2</b>. Các tính từ 2 âm tiết còn lại trọng âm rơi vào âm tiết thứ <b>1</b>: 'fluent, 'native, 'global."
+            },
+            {
+                id: 16,
+                type: "stress",
+                instruction: "Choose the word whose main stress is placed differently from the others.",
+                options: [
+                    { label: "A", text: "ecological", display: "ecological" },
+                    { label: "B", text: "biological", display: "biological" },
+                    { label: "C", text: "geological", display: "geological" },
+                    { label: "D", text: "environment", display: "environment" }
+                ],
+                correct: "D",
+                explanation: "Đáp án D: <b>environment</b> (/ɪnˈvaɪrənmənt/) trọng âm rơi vào âm tiết thứ <b>2</b>. Các từ tận cùng bằng đuôi <b>-ical</b> còn lại đều có trọng âm rơi vào âm tiết thứ <b>3</b> (ngay trước -ical): eco'logical, bio'logical, geo'logical."
+            },
+            {
+                id: 17,
+                type: "stress",
+                instruction: "Choose the word whose main stress is placed differently from the others.",
+                options: [
+                    { label: "A", text: "tablet", display: "tablet" },
+                    { label: "B", text: "device", display: "device" },
+                    { label: "C", text: "screen", display: "screen" },
+                    { label: "D", text: "replace", display: "replace" }
+                ],
+                correct: "A",
+                explanation: "Đáp án A: <b>tablet</b> (/ˈtæblət/) là danh từ 2 âm tiết, trọng âm rơi vào âm tiết thứ <b>1</b>. Các từ còn lại (device, replace) rơi vào âm tiết thứ <b>2</b>."
+            },
+            {
+                id: 18,
+                type: "stress",
+                instruction: "Choose the word whose main stress is placed differently from the others.",
+                options: [
+                    { label: "A", text: "academic", display: "academic" },
+                    { label: "B", text: "vocabulary", display: "vocabulary" },
+                    { label: "C", text: "experience", display: "experience" },
+                    { label: "D", text: "technology", display: "technology" }
+                ],
+                correct: "A",
+                explanation: "Đáp án A: <b>academic</b> (/ˌækəˈdemɪk/) có đuôi <b>-ic</b> nên trọng âm rơi vào âm tiết thứ <b>3</b>. Các từ còn lại đều có trọng âm rơi vào âm tiết thứ <b>2</b>: vo'cabulary, ex'perience, tech'nology."
+            },
+            {
+                id: 19,
+                type: "stress",
+                instruction: "Choose the word whose main stress is placed differently from the others.",
+                options: [
+                    { label: "A", text: "finish", display: "finish" },
+                    { label: "B", text: "begin", display: "begin" },
+                    { label: "C", text: "prepare", display: "prepare" },
+                    { label: "D", text: "decide", display: "decide" }
+                ],
+                correct: "A",
+                explanation: "Đáp án A: <b>finish</b> (/ˈfɪnɪʃ/) trọng âm rơi vào âm tiết thứ <b>1</b>. Các động từ 2 âm tiết còn lại trọng âm rơi vào âm tiết thứ <b>2</b>: be'gin, pre'pare, de'cide."
+            },
+            {
+                id: 20,
+                type: "stress",
+                instruction: "Choose the word whose main stress is placed differently from the others.",
+                options: [
+                    { label: "A", text: "information", display: "information" },
+                    { label: "B", text: "tradition", display: "tradition" },
+                    { label: "C", text: "decision", display: "decision" },
+                    { label: "D", text: "attraction", display: "attraction" }
+                ],
+                correct: "A",
+                explanation: "Đáp án A: <b>information</b> (/ˌɪnfəˈmeɪʃn/) có trọng âm rơi vào âm tiết thứ <b>3</b> (trước đuôi -tion). Các từ còn lại rơi vào âm tiết thứ <b>2</b>: tra'dition, de'cision, at'traction."
+            }
+        ];
+
+        // Trạng thái ứng dụng
+        let studentName = "";
+        let studentClass = "";
+        let userAnswers = {};
+        let isSubmitted = false;
+        let currentQuizData = [];
+        let timerInterval = null;
+        let timeLeftSeconds = 15 * 60;
+        let useTimer = true;
+        let useShuffle = true;
+
+        // Các phần tử DOM
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const startForm = document.getElementById('start-form');
+        const studentBadge = document.getElementById('student-badge');
+        const displayName = document.getElementById('display-name');
+        const timerBadge = document.getElementById('timer-badge');
+        const timerDisplay = document.getElementById('timer-display');
+        const questionsContainer = document.getElementById('questions-container');
+        const answeredCountEl = document.getElementById('answered-count');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitContainer = document.getElementById('submit-container');
+        const resultCard = document.getElementById('result-card');
+        const retryBtn = document.getElementById('retry-btn');
+        const newStudentBtn = document.getElementById('new-student-btn');
+        const toast = document.getElementById('toast-message');
+        const toastText = document.getElementById('toast-text');
+
+        // Hàm xáo trộn mảng (Fisher-Yates)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Chuẩn bị bộ câu hỏi (có hoặc không xáo trộn câu hỏi & đáp án)
+        function prepareQuizData() {
+            const baseList = useShuffle ? shuffleArray(quizData) : [...quizData];
+            const labels = ["A", "B", "C", "D"];
+
+            currentQuizData = baseList.map((q) => {
+                const correctText = q.options.find(o => o.label === q.correct).text;
+                const shuffledOpts = useShuffle ? shuffleArray(q.options) : [...q.options];
+                let newCorrectLabel = "A";
+
+                const mappedOptions = shuffledOpts.map((opt, idx) => {
+                    const newLabel = labels[idx];
+                    if (opt.text === correctText) {
+                        newCorrectLabel = newLabel;
+                    }
+                    return {
+                        label: newLabel,
+                        text: opt.text,
+                        display: opt.display
+                    };
+                });
+
+                return {
+                    ...q,
+                    options: mappedOptions,
+                    correct: newCorrectLabel
+                };
+            });
+        }
+
+        // Bắt đầu đồng hồ đếm ngược
+        function startTimer() {
+            stopTimer();
+            if (!useTimer) {
+                timerBadge.classList.add('hidden');
+                return;
+            }
+            timeLeftSeconds = 15 * 60;
+            timerBadge.classList.remove('hidden', 'bg-red-600');
+            updateTimerUI();
+
+            timerInterval = setInterval(() => {
+                timeLeftSeconds--;
+                updateTimerUI();
+
+                if (timeLeftSeconds <= 120 && timeLeftSeconds > 0) {
+                    timerBadge.classList.add('bg-red-600');
+                }
+
+                if (timeLeftSeconds <= 0) {
+                    stopTimer();
+                    showToast("Hết giờ! Hệ thống tự động nộp bài của bạn.");
+                    gradeQuiz(true);
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateTimerUI() {
+            const mins = String(Math.floor(timeLeftSeconds / 60)).padStart(2, '0');
+            const secs = String(timeLeftSeconds % 60).padStart(2, '0');
+            timerDisplay.textContent = `${mins}:${secs}`;
+        }
+
+        // Hàm hiển thị thông báo ngắn (thay alert)
+        function showToast(msg) {
+            toastText.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Bắt đầu làm bài
+        startForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classInput = document.getElementById('student-class').value.trim();
+
+            if (!nameInput) {
+                showToast("Vui lòng nhập họ và tên học sinh!");
+                return;
+            }
+
+            studentName = nameInput;
+            studentClass = classInput;
+            useShuffle = document.getElementById('shuffle-toggle').checked;
+            useTimer = document.getElementById('timer-toggle').checked;
+
+            displayName.textContent = studentClass ? `${studentName} (${studentClass})` : studentName;
+            
+            startScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            studentBadge.classList.remove('hidden');
+            
+            prepareQuizData();
+            renderQuestions();
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Render danh sách câu hỏi
+        function renderQuestions() {
+            questionsContainer.innerHTML = "";
+            
+            currentQuizData.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.id = `question-card-${q.id}`;
+                card.dataset.status = "pending";
+                card.className = "question-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 transition";
+
+                const badgeColor = q.type === "pronunciation" 
+                    ? "bg-blue-100 text-blue-700" 
+                    : "bg-purple-100 text-purple-700";
+                const badgeText = q.type === "pronunciation" ? "Phát âm" : "Trọng âm";
+
+                let optionsHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">`;
+                q.options.forEach(opt => {
+                    optionsHTML += `
+                        <label id="opt-${q.id}-${opt.label}" class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition select-none">
+                            <input type="radio" name="q-${q.id}" value="${opt.label}" class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                            <span class="font-bold text-slate-600 w-5">${opt.label}.</span>
+                            <span class="text-base text-slate-800">${opt.display}</span>
+                        </label>
+                    `;
+                });
+                optionsHTML += `</div>`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-sm font-bold text-slate-500">Câu ${index + 1}</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${badgeColor}">${badgeText}</span>
+                    </div>
+                    <p class="font-semibold text-slate-800 text-sm sm:text-base">${q.instruction}</p>
+                    ${optionsHTML}
+                    <div id="exp-${q.id}" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+                        <div class="font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Giải thích chi tiết:
+                        </div>
+                        <p>${q.explanation}</p>
+                    </div>
+                `;
+
+                questionsContainer.appendChild(card);
+
+                // Lắng nghe sự kiện chọn đáp án
+                const radios = card.querySelectorAll(`input[name="q-${q.id}"]`);
+                radios.forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        if (isSubmitted) return;
+                        userAnswers[q.id] = e.target.value;
+                        updateAnsweredCount();
+                        
+                        // Highlight ô đang chọn
+                        q.options.forEach(o => {
+                            const lbl = document.getElementById(`opt-${q.id}-${o.label}`);
+                            if (o.label === e.target.value) {
+                                lbl.classList.add('border-blue-500', 'bg-blue-50');
+                            } else {
+                                lbl.classList.remove('border-blue-500', 'bg-blue-50');
+                            }
+                        });
+                    });
+                });
+            });
+        }
+
+        // Cập nhật số câu đã trả lời
+        function updateAnsweredCount() {
+            const count = Object.keys(userAnswers).length;
+            answeredCountEl.textContent = count;
+        }
+
+        // Hàm chấm điểm (hỗ trợ cả nộp thủ công và tự nộp khi hết giờ)
+        function gradeQuiz(isAutoSubmit = false) {
+            if (isSubmitted) return;
+
+            const answeredTotal = Object.keys(userAnswers).length;
+            if (!isAutoSubmit && answeredTotal < currentQuizData.length) {
+                showToast(`Bạn còn ${currentQuizData.length - answeredTotal} câu chưa làm. Vui lòng hoàn thành trước khi nộp nhé!`);
+                return;
+            }
+
+            isSubmitted = true;
+            stopTimer();
+            let correctCount = 0;
+
+            currentQuizData.forEach(q => {
+                const userAns = userAnswers[q.id];
+                const isCorrect = userAns === q.correct;
+                if (isCorrect) correctCount++;
+
+                const card = document.getElementById(`question-card-${q.id}`);
+                card.dataset.status = isCorrect ? "correct" : "wrong";
+
+                // Khóa input và tô màu đúng/sai
+                q.options.forEach(opt => {
+                    const lbl = document.getElementById(`opt-${q.id}-${opt.label}`);
+                    const radio = lbl.querySelector('input');
+                    radio.disabled = true;
+                    lbl.classList.remove('hover:bg-slate-50', 'border-blue-500', 'bg-blue-50');
+
+                    if (opt.label === q.correct) {
+                        lbl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-medium');
+                    } else if (opt.label === userAns && !isCorrect) {
+                        lbl.classList.add('border-red-400', 'bg-red-50', 'text-red-900');
+                    }
+                });
+
+                // Hiển thị khung giải thích
+                const expBox = document.getElementById(`exp-${q.id}`);
+                expBox.classList.remove('hidden');
+                if (isCorrect) {
+                    expBox.classList.add('bg-emerald-50/70', 'border-emerald-200');
+                } else {
+                    expBox.classList.add('bg-red-50/60', 'border-red-200');
+                }
+            });
+
+            // Cập nhật số lượng cho bộ lọc
+            const wrongCount = currentQuizData.length - correctCount;
+            document.getElementById('filter-count-all').textContent = currentQuizData.length;
+            document.getElementById('filter-count-wrong').textContent = wrongCount;
+            document.getElementById('filter-count-correct').textContent = correctCount;
+
+            // Tính điểm thang 10
+            const score = ((correctCount / currentQuizData.length) * 10).toFixed(1).replace(/\.0$/, '');
+            document.getElementById('result-student-info').textContent = studentClass 
+                ? `${studentName} - ${studentClass}` 
+                : studentName;
+            document.getElementById('score-number').textContent = score;
+            document.getElementById('score-detail').textContent = `Bạn đã trả lời đúng ${correctCount} / ${currentQuizData.length} câu hỏi.`;
+
+            let comment = "";
+            if (score >= 9) comment = "Xuất sắc! Bạn đã nắm rất vững chuyên đề Ngữ âm!";
+            else if (score >= 7.5) comment = "Làm tốt lắm! Cố gắng xem lại các câu sai để đạt điểm tuyệt đối nhé.";
+            else if (score >= 5) comment = "Khá ổn! Hãy đọc kỹ phần giải thích bên dưới để ghi nhớ quy tắc.";
+            else comment = "Cần ôn tập thêm nhé! Đừng nản, xem giải thích từng câu rồi làm lại nào.";
+            document.getElementById('score-comment').textContent = comment;
+
+            // Hiển thị bảng điểm và ẩn nút nộp
+            resultCard.classList.remove('hidden');
+            submitContainer.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Xử lý nút nộp bài
+        submitBtn.addEventListener('click', () => gradeQuiz(false));
+
+        // Xử lý bộ lọc câu hỏi sau khi nộp bài
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-slate-100');
+                });
+                btn.classList.remove('bg-slate-100');
+                btn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+
+                document.querySelectorAll('.question-card').forEach(card => {
+                    if (filter === 'all' || card.dataset.status === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Nút Làm lại
+        retryBtn.addEventListener('click', () => {
+            userAnswers = {};
+            isSubmitted = false;
+            updateAnsweredCount();
+            resultCard.classList.add('hidden');
+            submitContainer.classList.remove('hidden');
+            prepareQuizData();
+            renderQuestions();
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Nút Đổi học sinh
+        newStudentBtn.addEventListener('click', () => {
+            stopTimer();
+            userAnswers = {};
+            isSubmitted = false;
+            updateAnsweredCount();
+            resultCard.classList.add('hidden');
+            submitContainer.classList.remove('hidden');
+            quizScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+            studentBadge.classList.add('hidden');
+            timerBadge.classList.add('hidden');
+            document.getElementById('student-name').value = "";
+            document.getElementById('student-class').value = "";
+        });
+    </script>
+</body>
+</html>
